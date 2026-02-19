@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alisher Navoiy</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#0f2027;
+    color:white;
+}
+
+header{
+    height:100vh;
+    background:url("https://upload.wikimedia.org/wikipedia/commons/6/6e/Alisher_Navoiy.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+header h1{
+    font-size:60px;
+    background:rgba(0,0,0,0.6);
+    padding:20px 40px;
+    border-radius:15px;
+}
+
+section{
+    padding:60px 10%;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+section.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:35px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+    max-width:1000px;
+    margin:auto;
+}
+
+.image-large{
+    width:100%;
+    max-height:500px;
+    object-fit:cover;
+    margin:30px 0;
+    border-radius:15px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.gallery img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+button{
+    display:block;
+    margin:30px auto;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:gold;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.extra{
+    display:none;
+    margin-top:20px;
+}
+
+footer{
+    background:#111;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* ========================= */
+/* PROFESSIONAL MEDIA        */
+/* ========================= */
+
+.media-section{
+    padding:80px 8%;
+    background:linear-gradient(to right,#141e30,#243b55);
+}
+
+.media-section h2{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:50px;
+}
+
+.media-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.media-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    transition:0.4s ease;
+}
+
+.media-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    transition:0.6s ease;
+}
+
+.media-card:hover img{
+    transform:scale(1.1);
+}
+
+.media-overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,0.9));
+    padding:25px;
+    transform:translateY(100%);
+    transition:0.5s ease;
+}
+
+.media-card:hover .media-overlay{
+    transform:translateY(0);
+}
+
+.media-overlay h3{
+    margin:0;
+    font-size:20px;
+}
+
+/* MODAL */
+
+.media-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    animation:fadeIn 0.4s ease;
+}
+
+.media-modal img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+    animation:zoomIn 0.4s ease;
+}
+
+.media-close{
+    position:absolute;
+    top:30px;
+    right:50px;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.7);}
+    to{transform:scale(1);}
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+    .media-card img{
+        height:240px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Alisher Navoiy</h1>
+</header>
+
+<section>
+    <h2>Hayoti</h2>
+
+    <img class="image-large" src="maxresdefault.jpg">
+
+    <p>
+        Alisher Navoiy (1441–1501) buyuk o‘zbek shoiri, mutafakkiri,
+        davlat arbobi va turkiy adabiyot asoschisidir.
+        U Hirot shahrida tug‘ilgan. Yoshligidan ilmga qiziqqan,
+        arab va fors tillarini mukammal o‘rgangan.
+        U o‘z davrining eng bilimli va iste’dodli shaxslaridan biri bo‘lgan.
+    </p>
+
+    <button onclick="toggleText()">Ko‘proq o‘qish</button>
+
+    <div class="extra" id="moreText">
+        <p>
+            Navoiy Husayn Boyqaro bilan do‘st bo‘lgan va saroyda yuqori
+            lavozimlarda ishlagan. U ko‘plab madrasalar, masjidlar,
+            ko‘priklar va xayriya inshootlarini qurdirgan.
+            U o‘z asarlarida adolat, insonparvarlik va ilmni ulug‘lagan.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Davlat arbobi sifatida</h2>
+
+    <img class="image-large" src="maxresdefault (1).jpg">
+
+    <p>
+        Navoiy faqat shoir emas, balki davlat boshqaruvida ham faol
+        ishtirok etgan. U xalq manfaatlarini himoya qilgan,
+        adolatli siyosat yuritishga harakat qilgan.
+        Uning tashabbusi bilan ko‘plab bunyodkorlik ishlari amalga oshirilgan.
+    </p>
+</section>
+
+<section>
+    <h2>Mashhur asarlari</h2>
+
+    <img class="image-large" src="maxresdefault (2).jpg">
+
+    <p>
+        Navoiy "Xamsa" asari bilan mashhur bo‘lib,
+        u besh dostonni o‘z ichiga oladi.
+        "Lison ut-tayr", "Mahbub ul-qulub",
+        "Hayrat ul-abror" kabi asarlari ham mashhur.
+        U turkiy tilni adabiy til darajasiga ko‘targan.
+    </p>
+</section>
+
+<section>
+    <h2>Galereya</h2>
+
+    <div class="gallery">
+        <img src="14187659_0_160_3073_1888_2072x0_60_0_0_48bc560463cbd53e5084ed6ca5249794.jpg">
+        <img src="21819385_182_0_1099_917_1920x0_80_0_0_cecf0fdf446c34ee9690431a0fdfcdf4.jpg">
+        <img src="alisher1.jpg">
+        <img src="i.webp">
+        <img src="navoi-0-0-0-0-1587023954-2.jpg">
+        <img src="XXL_height.webp">
+    </div>
+</section>
+
+<section class="media-section">
+    <h2>Media Galereya</h2>
+
+    <div class="media-grid">
+
+        <div class="media-card" onclick="openMedia(this)">
+            <img src="XXL_height.webp">
+            <div class="media-overlay">
+                <h3>Toshkentdagi haykal</h3>
+            </div>
+        </div>
+
+        <div class="media-card" onclick="openMedia(this)">
+            <img src="XXXL.webp">
+            <div class="media-overlay">
+                <h3>Hirotdagi yodgorlik</h3>
+            </div>
+        </div>
+
+        <div class="media-card" onclick="openMedia(this)">
+            <img src="кырккиз.jpg">
+            <div class="media-overlay">
+                <h3>Monument</h3>
+            </div>
+        </div>
+
+        <div class="media-card" onclick="openMedia(this)">
+            <img src="Alisher_Navoiy_Haykali_-_Adiblar_Xiyoboni.jpg">
+            <div class="media-overlay">
+                <h3>Alisher Navoiy portreti</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MODAL -->
+<div class="media-modal" id="mediaModal">
+    <span class="media-close" onclick="closeMedia()">&times;</span>
+    <img id="mediaImg">
+</div>
+
+
+<footer>
+    © 2026 Alisher Navoiy haqida batafsil sayt
+</footer>
+
+<script>
+function toggleText(){
+    var more = document.getElementById("moreText");
+    if(more.style.display === "block"){
+        more.style.display = "none";
+    }else{
+        more.style.display = "block";
+    }
+}
+
+window.addEventListener("scroll", function(){
+    document.querySelectorAll("section").forEach(function(sec){
+        if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+            sec.classList.add("active");
+        }
+    });
+});
+
+function openMedia(element){
+    const imgSrc = element.querySelector("img").src;
+    document.getElementById("mediaImg").src = imgSrc;
+    document.getElementById("mediaModal").style.display = "flex";
+}
+
+function closeMedia(){
+    document.getElementById("mediaModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
